@@ -326,5 +326,89 @@
  "ppo_seed44_results.zip": {
   "sha256": "004ea66304bb98479332ed0dc8dbb353915ca21570b7ec91d5c05528cce95819",
   "size_bytes": 6520
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_42_coverage_trajectory.csv": {
+  "sha256": "0c88667673d57a8305e3efbd26312cbda3dde15c4b7895eb8902346d907bad8d",
+  "size_bytes": 3453
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_42_eval.csv": {
+  "sha256": "ccc9d5e810b5e2469a06dfdfb60514a1ca2c2b8bd4ea757bd73dfd33f6b12571",
+  "size_bytes": 1688
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_42_eval_summary.csv": {
+  "sha256": "c0aede89c0071d1eaed6351122786915595a8253ac8c5e647571d4d2b708eabc",
+  "size_bytes": 483
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_42_learning_curve.csv": {
+  "sha256": "ee67aa24a253b41716ef11f0a52e27022b92c855ba7af95ba9ec5e9d40621bf5",
+  "size_bytes": 1154
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_42_training_time.txt": {
+  "sha256": "af2522e2f342345b740f18c367e37aae089695e5171579b8e89af82f9fdd7015",
+  "size_bytes": 9
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_43_coverage_trajectory.csv": {
+  "sha256": "6759b040de20a798494224e3cde89170befa74588a97d4e594e7053d62db2c74",
+  "size_bytes": 2782
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_43_eval.csv": {
+  "sha256": "71ff57ff308a73ad7acc7792949a443d40fa92295a47ef16c11d0973b3ffbbd8",
+  "size_bytes": 1645
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_43_eval_summary.csv": {
+  "sha256": "30dbc95e0c6572f1430d6b57695da5d3d93f220ccd0b35d8cd3357766856b5be",
+  "size_bytes": 467
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_43_learning_curve.csv": {
+  "sha256": "26efb03d79e4e50cf39093d98f19aa0a451614a1b662026a06e688d60460c0c8",
+  "size_bytes": 1106
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_43_training_time.txt": {
+  "sha256": "143a0d57d6b4b771ec15fb046b841072282a15c28713cf6ed44218caa7ee22bd",
+  "size_bytes": 9
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_44_coverage_trajectory.csv": {
+  "sha256": "173987961466e04f5a820c0d09ea80ae811e2eafeed5ebe86c5262198437494d",
+  "size_bytes": 3590
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_44_eval.csv": {
+  "sha256": "ceaf8e8892f29ddc5a40007c46fd29605e3109fdae8b93ad7303dddb1d7f0abe",
+  "size_bytes": 1697
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_44_eval_summary.csv": {
+  "sha256": "8fb7c016a12d068f986833dc5772895b6c392ac3da67fa40ea2c43697ab3bb5b",
+  "size_bytes": 484
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_44_learning_curve.csv": {
+  "sha256": "f012f28331aac003316a61c5fd161e9c633a9536a03fe3da4ae427a015af533b",
+  "size_bytes": 1143
+ },
+ "v1.1.0/results/dqn_hard_turbidity_od_drifts_44_training_time.txt": {
+  "sha256": "71b7ed0f38965673112efbada7915c5d2ef3c12538d2da24a36d787cb5ae846f",
+  "size_bytes": 9
+ },
+ "v1.1.0/trained_models/dqn_hard_turbidity_od_drifts_42/config.txt": {
+  "sha256": "cbc3cf8b441019f649a8f231ba957b044375a5427ef6c60d08cedbf1728d3d36",
+  "size_bytes": 240
+ },
+ "v1.1.0/trained_models/dqn_hard_turbidity_od_drifts_42/model.zip": {
+  "sha256": "9d555d741ff0e54e7ddabfb1e75be203710f87deb06179184a3195287e48a972",
+  "size_bytes": 118474
+ },
+ "v1.1.0/trained_models/dqn_hard_turbidity_od_drifts_43/config.txt": {
+  "sha256": "aaf0d5075714a0708d0c52e4fdd5dc1108dad617adb1604b302e6d3ac273e00f",
+  "size_bytes": 240
+ },
+ "v1.1.0/trained_models/dqn_hard_turbidity_od_drifts_43/model.zip": {
+  "sha256": "7f24c9a7b2391319495ff49d3309a885578abfcb2756d5e3f33c3525becbe9f1",
+  "size_bytes": 118474
+ },
+ "v1.1.0/trained_models/dqn_hard_turbidity_od_drifts_44/config.txt": {
+  "sha256": "4c8a31ef7d3eb5be7dcca29148e2f828616a135aadb0606c26a55f0231355bdc",
+  "size_bytes": 240
+ },
+ "v1.1.0/trained_models/dqn_hard_turbidity_od_drifts_44/model.zip": {
+  "sha256": "1331dd00786c4f44a062d7de1742bd8f48e97a251b618e61d7162464fd3ae3cf",
+  "size_bytes": 118474
  }
 }

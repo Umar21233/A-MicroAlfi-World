@@ -29,6 +29,9 @@ dqn_hard_turbidity_drifts_44,dqn,hard,turbidity,drifts,44,1481.2272500000001,30.
 dqn_hard_turbidity_delta_drifts_42,dqn,hard,turbidity_delta,drifts,42,8.1775,47.61269,97.35,0,20
 dqn_hard_turbidity_delta_drifts_43,dqn,hard,turbidity_delta,drifts,43,6.90425,66.53540999999998,80.39999999999999,0,20
 dqn_hard_turbidity_delta_drifts_44,dqn,hard,turbidity_delta,drifts,44,7.279749999999998,47.895435,90.95,0,20
+dqn_hard_turbidity_od_drifts_42,dqn,hard,turbidity_od,drifts,42,495.86475,49.7679,62.650000000000006,4,20
+dqn_hard_turbidity_od_drifts_43,dqn,hard,turbidity_od,drifts,43,501.7562499999999,97.235055,100.0,0,20
+dqn_hard_turbidity_od_drifts_44,dqn,hard,turbidity_od,drifts,44,314.99924999999996,31.178289999999993,65.4,0,20
 dqn_medium_multi_objective_drifts_42,dqn,medium,multi_objective,drifts,42,4992.6088,477.70934500000004,100.0,0,20
 dqn_medium_multi_objective_drifts_43,dqn,medium,multi_objective,drifts,43,5215.9641950000005,494.274525,100.0,0,20
 dqn_medium_multi_objective_drifts_44,dqn,medium,multi_objective,drifts,44,5190.264605000001,490.031695,100.0,0,20

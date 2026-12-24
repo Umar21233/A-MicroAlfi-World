@@ -1,0 +1,22 @@
+metric,mean_of_seed_means,sd_of_seed_means_ddof0,seed_42,seed_43,seed_44
+total_reward,437.5401,86.6828,495.8648,501.7562,314.9992
+final_biomass,59.3937,27.8133,49.7679,97.2351,31.1783
+final_coverage,0.7602,0.17,0.6265,1.0,0.654
+type_b_fraction,0.5055,0.2276,0.6117,0.7155,0.1892
+mean_toxin,0.5811,0.2092,0.8083,0.6315,0.3035
+extinctions_out_of_60,4,,4,0,0
+action_0_pct (do nothing),20.95,,1.6,0.1,59.27
+action_1_pct (increase light),14.34,,35.28,0.33,9.45
+action_2_pct (decrease light),13.72,,29.16,0.07,13.4
+action_3_pct (increase CO2),2.76,,1.94,5.72,0.55
+action_4_pct (decrease CO2),0.61,,1.94,0.03,0.0
+action_5_pct (add nutrients),6.12,,4.65,0.0,13.57
+action_6_pct (adjust pH),0.0,,0.0,0.0,0.0
+action_7_pct (toxin filter),1.2,,0.0,0.0,3.48
+action_8_pct (radiation shield),1.76,,5.51,0.12,0.0
+action_9_pct (add humidity),0.05,,0.0,0.0,0.15
+action_10_pct (growth pulse),38.49,,19.92,93.62,0.12
+corr_od_vs_total_biomass_per_step_pooled,0.4476,,,,
+toxin_share_of_mean_od (mean 0.2*toxin / mean od),0.4355,,,,
+mean_od_pooled,0.2283,,,,
+pooled_steps,11614,,,,

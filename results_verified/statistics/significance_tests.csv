@@ -1,0 +1,16 @@
+comparison,metric,n_pairs,mean_diff,median_diff,n_positive,W,p,p_holm
+Phase 1: PPO (deterministic) vs fixed setpoint,reward,20,-1336.2283148175861,-2265.396385709868,4,46.0,0.026641845703125,0.15985107421875
+Phase 1: DQN vs PPO (deterministic),reward,20,2384.8703887616666,2568.3530324089556,20,0.0,1.9073486328125e-06,2.86102294921875e-05
+Phase 2: multi-objective vs turbidity reward,final biomass,20,454.4551248632812,453.24566274414065,20,0.0,1.9073486328125e-06,2.86102294921875e-05
+"Phase 3: DQN vs fixed setpoint (easy, no drift)",reward,20,117.69571988013118,-235.25718134699673,5,63.0,0.1230926513671875,0.6154632568359375
+"Phase 3: DQN vs fixed setpoint (easy, drift)",reward,20,1214.7678838913416,361.0601158458203,19,2.0,5.7220458984375e-06,5.14984130859375e-05
+"Phase 3: DQN vs fixed setpoint (medium, no drift)",reward,20,125.0883841500694,-39.410873928684396,5,79.0,0.34881019592285156,1.0
+"Phase 3: DQN vs fixed setpoint (medium, drift)",reward,20,841.0576482688173,0.49119777492978756,10,101.0,0.8983173370361328,1.0
+"Phase 3: DQN vs fixed setpoint (hard, no drift)",reward,20,376.28377427804725,7.507548780504749,13,80.0,0.36827659606933594,1.0
+"Phase 3: DQN vs fixed setpoint (hard, drift)",reward,20,1048.6420739440803,180.6954741856598,19,15.0,0.0002613067626953125,0.0020904541015625
+"Cross-eval: drift-trained vs static-trained (easy, evaluated without drift)",reward,20,241.1663200638076,143.98644853920314,12,79.0,0.34881019592285156,1.0
+"Cross-eval: drift-trained vs static-trained (easy, evaluated with drift)",reward,20,1777.7557410122674,1649.9893833909578,20,0.0,1.9073486328125e-06,2.86102294921875e-05
+"Cross-eval: drift-trained vs static-trained (medium, evaluated without drift)",reward,20,284.65779633220455,65.70482266419731,20,0.0,1.9073486328125e-06,2.86102294921875e-05
+"Cross-eval: drift-trained vs static-trained (medium, evaluated with drift)",reward,20,1162.0050292439896,935.285664755103,19,1.0,3.814697265625e-06,3.814697265625e-05
+"Cross-eval: drift-trained vs static-trained (hard, evaluated without drift)",reward,20,182.9286307109017,74.07504961892482,18,22.0,0.0010166168212890625,0.0071163177490234375
+"Cross-eval: drift-trained vs static-trained (hard, evaluated with drift)",reward,20,768.4788861410849,498.60646926958225,20,0.0,1.9073486328125e-06,2.86102294921875e-05

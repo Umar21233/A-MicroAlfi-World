@@ -19,6 +19,13 @@ are kept offline by the authors (the folder they live in is listed in
 be checked against it on request; everything needed to reproduce the
 paper's numbers is already in `results_verified/`.
 
+Entries whose key starts with `v1.1.0/` are the raw outputs of the three
+`turbidity_od` runs added in v1.1.0, as written by the training and
+evaluation scripts to `trained_models/` and `results/` (both ignored by git);
+their copies in `results_verified/phase2/` are byte-identical.
+`scripts/build_data_manifest.py check` verifies only the original Colab
+entries.
+
 ## How `results_verified/` was built
 
 `scripts/build_results_verified.py` reads the raw per-run archives,
@@ -142,7 +149,17 @@ python scripts/run_baselines_verified.py
 
 # Regenerate every figure from results_verified/ alone
 python generate_plots.py
+
+# v1.1.0 analyses
+python scripts/analyse_turbidity_od.py      # turbidity_od runs (~1 min)
+python scripts/calibrate_od_reading.py      # OD calibration (~1 min)
+python scripts/significance_tests.py        # Phase 3 regeneration + 15 tests (~10 min)
+python scripts/fig2_colony_dynamics.py      # paper Fig. 2
 ```
+
+`scripts/significance_tests.py` computes exact Wilcoxon p-values itself
+(the same exact test as `scipy.stats.wilcoxon` for 20 pairs without ties),
+so it needs nothing beyond `requirements.txt`.
 
 `scripts/verify_tuned_hyperparameters.py` additionally confirms that
 `--tuned` training reproduces the hyperparameters in
@@ -169,4 +186,64 @@ matches the frozen v1.0.0 snapshot bit for bit):
   rule, the passive drifts and every reward mode in isolation against
   hand-computed values.
 
-**Results:** TODO (to be added after the v1.1.0 training runs).
+**Results**
+
+*`turbidity_od` runs.* DQN was trained with the new reward in the hard world
+with drifts, exactly as the Phase 2 runs (`--tuned --new_naming`, 500,000
+timesteps, seeds 42, 43, 44), and evaluated with `training/evaluate.py`
+(seeds 100–119, deterministic). The run folders are
+`results_verified/phase2/dqn_hard_turbidity_od_drifts_{42,43,44}/`; their
+`config.txt` also records the hyperparameters, the Stable-Baselines3 version
+and the git commit. `scripts/analyse_turbidity_od.py` re-runs the 60
+evaluation episodes (it reproduces each `eval.csv` exactly) and writes
+`phase2/turbidity_od_summary.csv` and `phase2/turbidity_od_episodes.csv`.
+Means over the three seeds (SD of the seed means, ddof = 0):
+
+| Metric | Mean | SD |
+|---|---|---|
+| Evaluation reward | 437.5 | 86.7 |
+| Final biomass (of 500) | 59.4 | 27.8 |
+| Final coverage | 0.760 | 0.170 |
+| Type B fraction | 0.506 | 0.228 |
+| Final mean local toxin | 0.581 | 0.209 |
+| Extinctions | 4 / 60 | |
+
+The agent used the growth pulse in 38.5% of steps, did nothing in 21.0%,
+raised or lowered light in 28.1% and filtered toxin in only 1.2%. Over the
+11,614 evaluation steps, the OD reading correlated with total biomass at
+r = 0.448, and the toxin term (0.2 × toxin) made up 43.6% of the mean OD
+reading: the agent raised the reading largely through toxin rather than
+biomass.
+
+*OD calibration.* `scripts/calibrate_od_reading.py` collects every 5th
+state (from step 0) of five controllers in the hard world with drifts
+(fixed setpoint, do-nothing, the Phase 1 multi-objective DQN seed 42, and
+two random controllers with `default_rng(50)` and `default_rng(51)`; 4,046
+states) and simulates the OD reading 20 times with `default_rng(7)`.
+Pooled over controllers, r(OD, biomass) = 0.898 (SD 0.003 over the 20
+repeats) and r(coverage, biomass) = 0.751
+(`statistics/od_calibration.csv`, which also gives per-controller values).
+
+*Significance tests.* `scripts/significance_tests.py` evaluates the 18
+Phase 3 DQN models in both drift conditions and the fixed setpoint
+controller in all six conditions (seeds 100–119, deterministic) and writes
+the per-episode results to `statistics/phase3_crosseval_episodes.csv`. It
+then runs the paper's 15 two-sided Wilcoxon signed-rank tests (Table 10;
+evaluation seeds as paired units, learned controllers averaged over their
+three training seeds, exact p-values, Holm correction across the 15 tests)
+and writes them to `statistics/significance_tests.csv`. These two files are
+the reference outputs for Table 10. As a consistency check, the script
+compares each model's episodes in its own training condition with that
+model's published `eval.csv`, and the fixed setpoint episodes with
+`baselines/`; both agree to within their 4-decimal rounding.
+
+*Fig. 2.* `scripts/fig2_colony_dynamics.py` draws the paper's Fig. 2
+(`figures/paper/Fig2_colony_dynamics.png`, 600 dpi): seeds 114 and 111 under
+the fixed setpoint controller for steps 1–60, followed by a fault that
+alternates light-up and CO₂-up actions. Seed 114 peaks at 242.7 biomass
+units at step 69 and ends at 23.7; seed 111 goes extinct at step 80. The
+earlier paper figures were renumbered to `fig3`–`fig7`.
+
+*Tests.* `tests/test_rules.py` adds 67 rule-level tests; with the property
+and regression tests the suite has 133 tests, and the regression test still
+matches the v1.0.0 snapshot bit for bit.

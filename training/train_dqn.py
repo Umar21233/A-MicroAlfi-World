@@ -36,6 +36,7 @@ from envs.alphae_world_env_v2 import AlphaeWorldEnvV2
 from agents.random_agent_v2 import WORLD_PRESETS
 from scripts.run_naming import build_run_name
 from training.hyperparameters import TUNED
+from training.provenance import git_info
 
 ALGO_NAME = "dqn"
 LOG_FREQ  = 10_000   # timesteps between learning-curve log points
@@ -165,6 +166,8 @@ def main():
         f.write(f"batch_size={model.batch_size}\n")
         f.write(f"tuned={args.tuned}\n")
         f.write(f"sb3_version={sb3.__version__}\n")
+        for key, value in git_info().items():   # code version (v1.1.0+)
+            f.write(f"{key}={value}\n")
 
     with open(os.path.join(results_dir, f"{run_name}_training_time.txt"), "w") as f:
         f.write(f"{training_time:.2f}\n")

@@ -1,0 +1,13 @@
+algo=dqn
+world=hard
+reward_mode=turbidity_od
+seed=44
+timesteps=500000
+no_drifts=False
+learning_rate=0.001
+gamma=0.99
+batch_size=64
+tuned=True
+sb3_version=2.9.0
+git_commit=eefcfc4e3adc4c9032391189fd5c9fc87b5c75a3
+git_dirty=True
