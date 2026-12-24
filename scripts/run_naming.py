@@ -20,7 +20,8 @@ it is a pure string-parsing helper.
 import re
 
 REWARD_MODES = ["multi_objective", "biomass_only", "turbidity",
-                "turbidity_delta", "efficiency", "sustainability"]
+                "turbidity_delta", "efficiency", "sustainability",
+                "turbidity_od"]
 WORLDS = ["easy", "medium", "hard"]
 ALGOS = ["dqn", "ppo", "a2c"]
 DRIFTS = ["drifts", "nodrifts"]

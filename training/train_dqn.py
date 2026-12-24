@@ -28,6 +28,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
 import numpy as np
+import stable_baselines3 as sb3
 from stable_baselines3 import DQN
 from stable_baselines3.common.callbacks import BaseCallback
 
@@ -86,7 +87,8 @@ def main():
                         choices=["easy", "medium", "hard"])
     parser.add_argument("--reward_mode", type=str, default="multi_objective",
                         choices=["multi_objective", "biomass_only", "turbidity",
-                                 "turbidity_delta", "efficiency", "sustainability"])
+                                 "turbidity_delta", "efficiency", "sustainability",
+                                 "turbidity_od"])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--timesteps", type=int, default=500_000)
     parser.add_argument("--no_drifts", action="store_true")
@@ -156,6 +158,13 @@ def main():
         f.write(f"seed={args.seed}\n")
         f.write(f"timesteps={args.timesteps}\n")
         f.write(f"no_drifts={args.no_drifts}\n")
+        # Hyperparameters actually used (read back from the model; added
+        # in v1.1.0 -- v1.0.0 config.txt files do not contain these lines)
+        f.write(f"learning_rate={model.learning_rate}\n")
+        f.write(f"gamma={model.gamma}\n")
+        f.write(f"batch_size={model.batch_size}\n")
+        f.write(f"tuned={args.tuned}\n")
+        f.write(f"sb3_version={sb3.__version__}\n")
 
     with open(os.path.join(results_dir, f"{run_name}_training_time.txt"), "w") as f:
         f.write(f"{training_time:.2f}\n")

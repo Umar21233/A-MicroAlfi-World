@@ -34,7 +34,7 @@ cd A-MicroAlfi-World
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements-dev.txt
-pytest -q                       # 57 tests
+pytest -q                       # 133 tests
 ```
 
 Python 3.12. Exact package versions are pinned in `requirements.txt`.
@@ -57,6 +57,20 @@ python -m training.evaluate --algo dqn --world hard --seed 42 --new_naming \
 ```bash
 python -m training.train_dqn --world hard --reward_mode multi_objective --seed 42 --tuned
 ```
+
+**Reward modes** (`--reward_mode`)
+
+| Mode | Reward per step |
+|---|---|
+| `multi_objective` (default) | biomass gain + coverage − toxin − action cost − pH deviation |
+| `biomass_only` | biomass gain − action cost |
+| `turbidity` | colony coverage (an optical-density-like proxy) − action cost |
+| `turbidity_delta` | change in colony coverage − action cost |
+| `efficiency` | total biomass per unit of cumulative action cost |
+| `sustainability` | as `multi_objective`, with double toxin penalty and an empty-grid penalty |
+| `turbidity_od` (v1.1.0) | simulated optical density (biomass + toxin interference, Gaussian noise, quantised to 0.05) − action cost |
+
+The simulated optical density is also reported as `info["od"]` in every mode; its noise uses a separate seeded generator, so colony dynamics are identical across modes. See `docs/REPRODUCIBILITY.md`.
 
 **Regenerate the figures**
 
@@ -81,7 +95,7 @@ results_verified/     All 39 trained models and their evaluation data
   diagnostics/        Deterministic versus stochastic evaluation
 figures/paper/ and figures/generated/  Figures used in the paper, and figures regenerated from results_verified/
 scripts/              Data consolidation and verification utilities
-tests/                Environment property and regression tests
+tests/                Environment property, rule-level and regression tests
 data_manifest.json    SHA-256 hashes of every raw training output
 ```
 

@@ -193,7 +193,8 @@ if __name__ == "__main__":
     parser.add_argument("--episodes",     type=int, default=5)
     parser.add_argument("--reward_mode",  type=str, default="multi_objective",
                         choices=["multi_objective","biomass_only",
-                                 "turbidity","turbidity_delta","efficiency","sustainability"])
+                                 "turbidity","turbidity_delta","efficiency","sustainability",
+                                 "turbidity_od"])
     parser.add_argument("--world",        type=str, default="hard",
                         choices=["easy","medium","hard"])
     parser.add_argument("--no_drifts",    action="store_true")

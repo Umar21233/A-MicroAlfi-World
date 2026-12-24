@@ -168,7 +168,8 @@ def main():
                         choices=["easy", "medium", "hard"])
     parser.add_argument("--reward_mode", type=str, default="multi_objective",
                         choices=["multi_objective", "biomass_only", "turbidity",
-                                 "turbidity_delta", "efficiency", "sustainability"])
+                                 "turbidity_delta", "efficiency", "sustainability",
+                                 "turbidity_od"])
     parser.add_argument("--seed", type=int, default=42,
                         help="the TRAINING seed — used only for output file naming, "
                              "evaluation itself always uses seeds 100-119")

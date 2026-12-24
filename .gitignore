@@ -15,3 +15,12 @@ Colab training results/
 # Legacy per-run outputs written by training/evaluation scripts.
 results/*
 !results/.gitkeep
+
+# Models written by training/train_*.py (published models live in results_verified/).
+trained_models/
+
+# Local tool configuration and manuscript drafts -- never distributed.
+.claude/
+CLAUDE.md
+*.docx
+paper-docs/

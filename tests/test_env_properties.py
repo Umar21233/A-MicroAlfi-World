@@ -24,7 +24,8 @@ from envs.alphae_world_env_v2 import AlphaeWorldEnvV2
 from agents.random_agent_v2 import WORLD_PRESETS
 
 REWARD_MODES = ["multi_objective", "biomass_only", "turbidity",
-                "turbidity_delta", "efficiency", "sustainability"]
+                "turbidity_delta", "efficiency", "sustainability",
+                "turbidity_od"]
 WORLD_PRESET_NAMES = ["easy", "medium", "hard"]
 
 

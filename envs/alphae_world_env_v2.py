@@ -60,6 +60,12 @@ Reward modes (set via reward_mode parameter at init):
     "turbidity_delta"  -- change in colony coverage since previous step, minus cost
     "efficiency"       -- biomass gained per unit of total action cost
     "sustainability"   -- like multi_objective but double toxin penalty
+    "turbidity_od"     -- simulated, noisy, quantised optical-density reading
+                          (biomass + toxin interference), minus cost  [v1.1.0]
+
+Every step also reports that simulated optical density as info["od"], for
+every reward mode. Its noise comes from a separate generator, so it never
+changes the colony dynamics.
 
 World config (set via world_config dict at init):
     Toggles which CA rules are active, creating worlds of different difficulty.
@@ -214,6 +220,18 @@ W_COST     = 1.0
 W_TOXIN    = 3.0
 W_PH       = 0.5
 
+# -- Simulated optical density (turbidity_od reward, info["od"]) -------------
+# od_raw = total_biomass / OD_BIOMASS_SCALE + OD_TOXIN_WEIGHT * toxin + noise
+# od     = round(max(od_raw, 0) / OD_QUANTUM) * OD_QUANTUM
+# The noise is drawn from a dedicated generator seeded with seed + OD_SEED_OFFSET,
+# never from self.np_random, so the colony dynamics are unaffected.
+
+OD_BIOMASS_SCALE = 500.0    # total biomass ceiling (100 cells x 5.0)
+OD_TOXIN_WEIGHT  = 0.2
+OD_NOISE_STD     = 0.2
+OD_QUANTUM       = 0.05
+OD_SEED_OFFSET   = 10_000
+
 # -- Termination --------------------------------------------------------------
 
 EXTINCTION_COVERAGE = 0.05
@@ -286,6 +304,11 @@ class AlphaeWorldEnvV2(gym.Env):
         self.history               = []
         self.prev_coverage         = 0.0
 
+        # Separate generator for the simulated optical-density noise
+        # (created in reset(); never shared with self.np_random).
+        self._od_rng               = None
+        self.last_od               = 0.0
+
     # -------------------------------------------------------------------------
     # Gymnasium API
     # -------------------------------------------------------------------------
@@ -301,6 +324,15 @@ class AlphaeWorldEnvV2(gym.Env):
         """
         super().reset(seed=seed)
         rng = self.np_random
+
+        # OD noise generator: reseeded only when a seed is given (or on the
+        # very first reset), mirroring how gymnasium keeps self.np_random
+        # across reset(seed=None) calls. It draws nothing from self.np_random.
+        if seed is not None or self._od_rng is None:
+            self._od_rng = np.random.default_rng(
+                None if seed is None else seed + OD_SEED_OFFSET
+            )
+        self.last_od = 0.0
 
         self.global_state = np.array([
             rng.uniform(0.3, 0.7),   # light
@@ -367,6 +399,9 @@ class AlphaeWorldEnvV2(gym.Env):
         action_cost        = ACTION_COSTS[action]
         self.total_action_cost += action_cost
 
+        # Simulated OD reading (own generator; computed for every reward mode)
+        self.last_od = self._read_od(new_total_biomass, toxin_level)
+
         reward = self._compute_reward(
             biomass_delta, colony_coverage, toxin_level, ph_penalty, action_cost
         )
@@ -381,6 +416,7 @@ class AlphaeWorldEnvV2(gym.Env):
         truncated  = bool(self.step_count >= self.max_steps)
 
         info = self._info()
+        info["od"] = self.last_od
         if terminated or truncated:
             info["episode"] = {
                 "r":              round(self.episode_reward, 3),
@@ -423,6 +459,8 @@ class AlphaeWorldEnvV2(gym.Env):
                           step, minus cost.
         efficiency      : rewards biomass gained per unit of total cost spent.
         sustainability  : like multi_objective but double toxin penalty.
+        turbidity_od    : 10 * od - 0.5 * cost, where od is the simulated
+                          optical density from _read_od() for this step.
         """
         if self.reward_mode == "multi_objective":
             return (
@@ -458,12 +496,34 @@ class AlphaeWorldEnvV2(gym.Env):
               - ph_penalty
               - (1.0 - colony_coverage) * 1.0
             )
+        elif self.reward_mode == "turbidity_od":
+            return 10.0 * self.last_od - 0.5 * action_cost
         else:
             raise ValueError(
                 f"Unknown reward_mode: '{self.reward_mode}'. "
                 f"Choose from: multi_objective, biomass_only, "
-                f"turbidity, turbidity_delta, efficiency, sustainability"
+                f"turbidity, turbidity_delta, efficiency, sustainability, "
+                f"turbidity_od"
             )
+
+    def _read_od(self, total_biomass: float, toxin_level: float) -> float:
+        """
+        Simulated optical-density (OD) reading of the culture.
+
+            od_raw = total_biomass / 500 + 0.2 * toxin_level + noise,
+                     noise ~ Normal(0, 0.2)
+            od     = round(max(od_raw, 0) / 0.05) * 0.05
+
+        i.e. a biomass signal with toxin interference, Gaussian sensor noise
+        and quantisation to steps of 0.05. The noise is drawn from
+        self._od_rng, a generator of its own seeded in reset() with
+        seed + 10_000 -- never from self.np_random -- so the colony dynamics
+        for a given seed and action sequence are identical in every reward
+        mode.
+        """
+        noise  = float(self._od_rng.normal(0.0, OD_NOISE_STD))
+        od_raw = total_biomass / OD_BIOMASS_SCALE + OD_TOXIN_WEIGHT * toxin_level + noise
+        return round(max(od_raw, 0.0) / OD_QUANTUM) * OD_QUANTUM
 
     # -------------------------------------------------------------------------
     # Action application
